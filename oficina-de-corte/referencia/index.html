@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prateleiras flutuantes</title>
+<style>
+:root{font:16px system-ui;color:#23312d;background:#f1f0eb}body{max-width:1140px;margin:auto;padding:36px 20px}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.055em;margin:0}h2{font-size:1.2rem;margin:0 0 12px}p{line-height:1.55}header{margin-bottom:24px}main{display:grid;grid-template-columns:2fr 1fr;gap:16px}.card{padding:20px;border:1px solid #d7ddd3;background:#fff;border-radius:16px}.wide{grid-column:1/-1}.viewport{background:#e6ebe3;width:100%;aspect-ratio:1.74;border-radius:12px;display:block;touch-action:none;cursor:grab}.controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}button{background:#264b3c;color:white;border:0;padding:9px 14px;border-radius:7px;font:inherit;cursor:pointer}label{display:block;font-weight:600;margin-bottom:12px}input,select{display:block;margin-top:4px;width:100%;box-sizing:border-box;padding:8px;border:1px solid #aeb9ad;border-radius:7px;font:inherit}small{color:#495b52}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:9px 6px;border-bottom:1px solid #e1e6dd}.sheet{display:block;background:#f1f0eb;width:min(100%,650px);border-radius:8px} .sheet[hidden]{display:none}#status{min-height:1.5em;color:#854626}@media(max-width:700px){main{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style>
+<header><h1>Prateleiras flutuantes</h1><p>Duas prateleiras ocas com frente e laterais fechadas. A abertura posterior fica junto à parede.</p></header>
+<main>
+<section class="card"><h2>Modelo 3D</h2>
+<canvas class="viewport" id="model" width="900" height="516" aria-label="Modelo 3D de duas prateleiras ocas"></canvas>
+<div class="controls"><button id="rotate">Girar 45°</button><button id="open" aria-pressed="false">Mostrar peças separadas</button></div>
+<p><small>Arraste para girar. Na vista separada, o metal cinza indica o princípio da fixação. As medidas e a quantidade de braços da ferragem são ilustrativas.</small></p></section>
+<section class="card"><h2>Medidas externas</h2>
+<form id="dimensions">
+<label>Comprimento (mm)<input id="length" type="number" min="1200" max="2700" value="1200" required></label>
+<label>Profundidade (mm)<input id="depth" type="number" min="300" max="1800" value="300" required></label>
+<label>Altura da frente (mm)<input id="height" type="number" min="37" max="1800" value="90" required></label>
+<button>Atualizar modelo</button></form>
+<label for="finish">Acabamento das duas prateleiras
+<select id="finish">
+<option value="freijo">Freijó</option>
+<option value="nogueira">Nogueira Bourbon</option>
+<option value="oak">Carvalho claro</option>
+<option value="white">Branco quente fosco</option>
+<option value="graphite">Grafite fosco</option>
+</select></label>
+<p><small>MDF de 18 mm. As cores são referências visuais. Escolha o padrão comercial com a madeireira.</small></p>
+<p id="status" role="status"></p></section>
+<section class="card wide"><h2>Lista preliminar de peças</h2>
+<table><thead><tr><th>Peça</th><th>Corte (mm)</th><th>Total para as duas</th></tr></thead><tbody id="parts"></tbody></table>
+<p id="material"></p>
+<p>Lista da caixa externa em MDF. Os sarrafos de montagem aparecem abaixo. O encaixe estrutural e a furação dependem do suporte selecionado.</p><p><a href="orcamento-madeireira.html">Abrir o plano de corte e a lista de compra para orçamento</a></p>
+</section>
+<section class="card wide"><h2>Ferragens e montagem</h2>
+<p>Parede de tijolo furado rebocado. Uso previsto por prateleira com até 10 livros e alguns objetos de decoração. Para selecionar o suporte, use 25 kg totais por prateleira como referência inicial de orçamento. A caixa externa pesa cerca de 11 kg se o MDF tiver densidade de 750 kg/m³. Pese a peça pronta e o conteúdo para validar a carga de projeto.</p>
+<table><thead><tr><th>Item</th><th>Quantidade para as duas</th><th>Especificação</th></tr></thead><tbody>
+<tr><td>Suporte oculto de aço tipo T</td><td>6 para cotação</td><td>Três por prateleira como arranjo preliminar. Confirmar medidas, carga total, trava antissaída e compatibilidade com a ancoragem proposta.</td></tr>
+<tr><td>Ancoragem química para tijolo furado</td><td>1 conjunto de camisa, haste, porca e arruela por ponto aprovado, mais resina</td><td>Referência de sistema Fischer FIS V Plus, camisa FIS H K e haste FIS A. O instalador dimensiona número de pontos, diâmetro e profundidade com base nos suportes, no tijolo e na espessura do reboco.</td></tr>
+<tr><td>Sarrafos de madeira seca para a caixa</td><td id="cleats"></td><td>Seção de 20 × 20 mm. Sarrafos ao longo dos encontros da frente e laterais com o tampo e a base. Conferir interferência com braços e trava antes de colar.</td></tr>
+<tr><td>Cola e parafusos internos</td><td>1 frasco de cola e cerca de 50 parafusos para a pré-montagem dos sarrafos.</td><td>Cola de marcenaria compatível com as superfícies de união. Parafusos para madeira de 3,5 × 30 mm, com furo piloto, onde atravessarem os 20 mm do sarrafo perpendicularmente e entrarem pela face interna do MDF. Como previsão de compra, conte 6 por sarrafo frontal e 3 por sarrafo lateral, fixando uma face de cada sarrafo na pré-montagem. A caixa é fechada com cola e prensagem.</td></tr>
+<tr><td>Travessas de apoio dos braços</td><td>Conforme o suporte escolhido</td><td>Em madeira ou compensado estrutural, ajustadas ao gabarito do suporte. Devem unir tampo e base e transferir a carga da caixa aos braços.</td></tr>
+</tbody></table>
+<p>Para cotação no Brasil, consulte o <a href="https://www.amigodomarceneiro.com.br/suporte-invisivel-para-prateleiras">suporte invisível tipo T, versão de 200 mm</a>. O 3D ilustra a ideia de encaixe oculto. O orçamento detalha a opção com suportes individuais.</p><p><strong>Sequência.</strong> Conferir o suporte e o gabarito na parede. Montar a seco a caixa com os sarrafos e ajustar travessas e trava. Colar e prensar, mantendo o acesso posterior. Instalar os suportes com a ancoragem aprovada para o tijolo furado. Após a cura indicada pelo fabricante, encaixar e travar a prateleira.</p>
+<p>Para esta parede, a capacidade do conjunto suporte, ancoragem e tijolo furado precisa ser validada antes da compra e instalação.</p>
+<p><a href="https://www.fischerbrasil.com.br/-/media/fixing-systems/rebrush/fibr/service/information-material/documents/catalogo_fischer_2025_digital.pdf#page=64">Fischer Brasil, sistema de injeção em bloco oco</a></p>
+</section>
+<section class="card wide"><h2>Distribuição preliminar na chapa</h2>
+<p><small>Chapa de referência de 2.750 × 1.850 mm, corte de serra de 3 mm e margem de 10 mm por borda. A distribuição usa faixas de peças da mesma largura. Confirme os parâmetros com a madeireira antes do pedido.</small></p>
+<p id="packing" role="status"></p>
+<canvas class="sheet" id="sheet" width="825" height="555" aria-label="Distribuição das peças da caixa externa na chapa"></canvas>
+</section></main>
+<script>
+const get = id => document.getElementById(id);
+const canvas = get('model');
+const ctx = canvas.getContext('2d');
+const board = 18;
+let dimensions = { length: 1200, depth: 300, height: 90 };
+let angle = -.48;
+let exploded = false;
+const finishes = {
+  freijo: ['#b48352','#9e6c42','#b88959','#9e6c42','#d9ab7b','#9f714b'],
+  nogueira: ['#61432f','#473025','#644737','#473025','#855e45','#523827'],
+  oak: ['#b37f52', '#996643', '#bb895b', '#956442', '#deb084', '#a7754f'],
+  white: ['#e5dfd2', '#c8c1b3', '#ded8ca', '#c8c1b3', '#faf6eb', '#d6d0c4'],
+  graphite: ['#41474a', '#31373a', '#41474a', '#31373a', '#666d70', '#363b3f']
+};
+const steel = ['#737f85','#5d6970','#737f85','#5d6970','#a6b1b7','#5d6970'];
+
+function renderModel() {
+  const {length, depth, height} = dimensions;
+  const gap = height + (exploded ? 360 : 225);
+  const faces = [];
+  const colors = finishes[get('finish').value];
+  const faceIndices = [[0,1,2,3],[1,5,6,2],[5,4,7,6],[4,0,3,7],[3,2,6,7],[4,5,1,0]];
+  function cuboid(x,y,z,w,d,h,palette=colors,outline='#504943') {
+    const vertices = [[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h],
+      [x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]];
+    const projected = vertices.map(([vx,vy,vz]) => {
+      const first = vx*Math.cos(angle)-vy*Math.sin(angle);
+      const second = vx*Math.sin(angle)+vy*Math.cos(angle);
+      return [first, -second*.48-vz*.88, -second*.88+vz*.48];
+    });
+    faceIndices.forEach((indices,index) => {
+      const points = indices.map(i => projected[i]);
+      const [a,b,c] = points;
+      const winding = (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+      if (winding < 0) faces.push({points, color: palette[index], outline, layer:points.reduce((total,p)=>total+p[2],0)/4});
+    });
+  }
+  const x = -length/2, y = -depth/2, offset = exploded ? 65 : 0;
+  for (const z of [-gap/2,gap/2]) {
+    cuboid(x,y,z-offset,length,depth,board);
+    cuboid(x,y,z+height-board+offset,length,depth,board);
+    cuboid(x,y-offset,z+board,length,board,height-2*board);
+    cuboid(x-offset,y+board,z+board,board,depth-board,height-2*board);
+    cuboid(x+length-board+offset,y+board,z+board,board,depth-board,height-2*board);
+    if (exploded) {
+      const plateY = depth/2+32;
+      const middle = z+height/2;
+      for (const armX of [-length/3,0,length/3]) {
+        const armLength = Math.min(200,depth*.66);
+        cuboid(armX-23,plateY,middle-15,46,6,30,steel);
+        cuboid(armX-6,plateY-armLength,middle-6,12,armLength,12,steel);
+      }
+    }
+  }
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const points = faces.flatMap(face => face.points);
+  const minX=Math.min(...points.map(p=>p[0])), maxX=Math.max(...points.map(p=>p[0]));
+  const minY=Math.min(...points.map(p=>p[1])), maxY=Math.max(...points.map(p=>p[1]));
+  const scale=Math.min((canvas.width-92)/(maxX-minX),(canvas.height-80)/(maxY-minY));
+  faces.sort((a,b)=>a.layer-b.layer);
+  for (const {points,color,outline} of faces) {
+    ctx.beginPath();
+    points.forEach(([px,py],i)=>ctx[i===0?'moveTo':'lineTo'](
+      canvas.width/2+(px-(minX+maxX)/2)*scale,canvas.height/2+(py-(minY+maxY)/2)*scale));
+    ctx.closePath();
+    ctx.fillStyle=color;
+    ctx.fill();
+    ctx.strokeStyle=outline;
+    ctx.lineWidth=.85;
+    ctx.stroke();
+  }
+}
+
+function renderCuts() {
+  const {length,depth,height} = dimensions;
+  const inner = height-2*board;
+  get('cleats').textContent = inner >= 40
+    ? '4 de '+(length-2*board-40)+' mm para as frentes e 8 de '+(depth-board)+' mm para as laterais.'
+    : 'Ajustar seção: esta altura não comporta dois sarrafos de 20 mm por encontro.';
+  const pieces = [
+    {name:'Tampo e base', tag:'T', w:length, h:depth, count:4, color:'#bf956f'},
+    {name:'Frente', tag:'F', w:length, h:inner, count:2, color:'#867b59'},
+    {name:'Lateral', tag:'L', w:depth-board, h:inner, count:4, color:'#507662'}
+  ];
+  const finish = get('finish');
+  get('material').textContent = 'Material selecionado no modelo — MDF de 18 mm, ' + finish.selectedOptions[0].textContent.toLowerCase() + '.';
+  get('parts').innerHTML=pieces.map(p=>'<tr><td>'+p.name+'</td><td>'+p.w+' × '+p.h+'</td><td>'+p.count+'</td></tr>').join('');
+  const sheet=get('sheet'), drawing=sheet.getContext('2d'), scale=.3, margin=10, kerf=3;
+  let x=margin,y=margin, stock=1;
+  const placed=[];
+  for (const piece of pieces) {
+    for (let index=0;index<piece.count;index++) {
+      if(x+piece.w>2750-margin) {x=margin;y+=piece.h+kerf;}
+      if(y+piece.h>1850-margin) {stock++;x=margin;y=margin;}
+      if(stock===1) placed.push({...piece,x,y});
+      x+=piece.w+kerf;
+    }
+    if(x>margin) {x=margin;y+=piece.h+kerf;}
+  }
+  sheet.hidden=stock>1;
+  get('packing').textContent=stock===1 ? 'As 10 peças externas cabem em uma chapa com estes parâmetros.' :
+    'Esta distribuição ocupa '+stock+' chapas com as medidas atuais. O esquema é exibido para projetos que cabem em uma chapa.';
+  drawing.clearRect(0,0,sheet.width,sheet.height);
+  for (const p of placed) {
+    drawing.fillStyle=p.color;
+    drawing.fillRect(p.x*scale,p.y*scale,p.w*scale,p.h*scale);
+    if(p.h*scale>=14) {
+      drawing.fillStyle='#fff';
+      drawing.font='bold 13px system-ui';
+      drawing.fillText(p.tag,p.x*scale+5,p.y*scale+12);
+    }
+  }
+}
+get('dimensions').addEventListener('submit',event=>{
+  event.preventDefault();
+  dimensions = {length:get('length').valueAsNumber,depth:get('depth').valueAsNumber,height:get('height').valueAsNumber};
+  renderModel();
+  renderCuts();
+  get('status').textContent='Modelo e lista atualizados.';
+});
+get('open').addEventListener('click',()=>{
+  exploded=!exploded;
+  get('open').setAttribute('aria-pressed',String(exploded));
+  get('open').textContent=exploded?'Mostrar montadas':'Mostrar peças separadas';
+  renderModel();
+});
+get('finish').addEventListener('change',()=>{
+  renderModel();
+  renderCuts();
+});
+get('rotate').addEventListener('click',()=>{angle+=Math.PI/4;renderModel();});
+canvas.addEventListener('pointerdown',event=>canvas.setPointerCapture(event.pointerId));
+canvas.addEventListener('pointermove',event=>{
+  if(canvas.hasPointerCapture(event.pointerId)) {angle+=event.movementX*.012;renderModel();}
+});
+renderModel();
+renderCuts();
+</script>
+</html>

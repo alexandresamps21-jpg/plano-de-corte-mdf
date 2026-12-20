@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oficina de Corte | Configurador de móveis</title><meta name="description" content="Descreva, ajuste em 3D e gere um plano de corte para cotação."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><script defer src="engine.js"></script><script defer src="presets.js"></script><link rel="stylesheet" href="home.css"><script defer src="home.js"></script></head><body><div class="showroom" id="inicio">
+<div class="scene">
+<img src="media/casa.webp" alt="Ambiente ilustrativo com o armário Orla em freijó" fetchpriority="high">
+<img src="media/casa.webp" alt="" id="tint">
+<button id="info" aria-label="Detalhes do Orla" aria-expanded="false">+</button>
+<div id="detail" hidden><strong>Orla</strong>Armário baixo em freijó<br>90 × 75 × 42 cm (caixa)<button id="hero-orla">Personalizar em 3D</button></div>
+</div>
+<header class="mast"><a class="wordmark" href="#inicio"><svg viewBox="0 0 42 42" width="39" height="39" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11 21 2l18 9v20l-18 9L3 31zM3 11l18 9 18-9M21 20v20M9 14v14l6 3V17M27 17v14l6-3V14M9 8l18 9M15 5l18 9"/></svg>Oficina de Corte</a>
+<nav id="nav"><a href="#colecao">Coleção</a><a href="#como">Como funciona</a><a href="#entrega">O que você recebe</a></nav>
+<button class="folder" aria-label="Meus projetos" id="projects"><svg viewBox="0 0 24 24"><path d="M2 7V5q0-1 1-1h6l3 3h9q1 0 1 1v11q0 1-1 1H3q-1 0-1-1z"/></svg><span>Meus projetos</span></button>
+<button id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button></header>
+<section class="intro">
+<h1>Você descreve.<br><em>A IA dá forma.</em></h1>
+<p>Descreva seu móvel, confira em 3D e leve o projeto ao marceneiro ou à madeireira.</p>
+<div class="cta"><button id="create"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Iniciar projeto</button><a href="#colecao">Ver coleção</a></div>
+</section>
+<div class="finish"><div id="chips"></div><span id="tone" aria-live="polite">Verde oliva</span></div>
+<button class="tag" id="product">Orla <span>Armário baixo</span></button>
+</div>
+<main>
+<section id="como"><h2>Do pedido ao projeto</h2>
+<div class="walk"><article><small>01</small><h3>Descreva sua ideia</h3><p>“Quero um lugar para meus livros, em nogueira, com 70 cm de largura.” A IA sugere um modelo inicial a partir do uso.</p></article>
+<article><small>02</small><h3>Confira em 3D</h3><p>Gire o móvel, veja por dentro e ajuste medidas, cores e ferragens. A lista de peças acompanha cada mudança.</p></article>
+<article><small>03</small><h3>Leve para orçar</h3><p>Salve o projeto em PDF e peça um orçamento ao profissional da sua escolha. Ele confere o projeto antes da fabricação.</p></article></div></section>
+<section id="entrega"><img loading="lazy" src="media/bancada.webp" alt="Desenho de um armário e amostras de acabamento sobre a bancada"><div><h2>O que você recebe</h2>
+<p>Um projeto com as informações que o marceneiro precisa para preparar seu orçamento.</p>
+<ul><li>Modelo 3D para baixar e conferir de todos os lados</li><li>Lista de peças com medidas, MDF e fitas de borda</li><li>Mapa de corte por chapa e relação de ferragens</li></ul>
+<a download href="media/Orla-referencia-para-cotacao.pdf">Baixar projeto de exemplo em PDF</a></div></section>
+<section class="collection" id="colecao"><div class="section-heading"><h2>Coleção</h2><p>Escolha uma referência para começar.</p></div><div id="presets" class="presets"></div></section>
+
+<section id="answers"><h2>Dúvidas frequentes</h2>
+<details><summary>Que móveis posso criar?</summary><p>Armários com até duas portas, estantes abertas e prateleiras tipo caixa. A IA local classifica seu pedido e sugere uma dessas estruturas. As medidas e os acabamentos reconhecidos são aplicados ao modelo. Confira as sugestões no estúdio.</p></details>
+<details><summary>Já posso mandar cortar?</summary><p>O projeto é uma base para cotação. Antes de cortar, o profissional precisa conferir as medidas no local, os materiais, as folgas, a furação, a carga e as fixações. A fabricação e a montagem são contratadas à parte.</p></details>
+<details><summary>Onde ficam meus projetos?</summary><p>Você pode começar sem cadastro. Use Salvar no estúdio para guardar versões neste navegador. Para ter uma cópia fora do dispositivo, baixe os arquivos do projeto.</p></details></section>
+<section class="end"><h2>Qual móvel você tem em mente?</h2><a class="plan" href="estudio.html">Iniciar projeto</a></section><footer>Oficina de Corte <a href="#inicio">Voltar ao topo</a></footer></main></body></html>
